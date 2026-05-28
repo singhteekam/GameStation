@@ -21,6 +21,16 @@ import type { ScoreRecord, GameStats } from "@/types";
 const KEY = (slug: string) => `gs_v2_${slug}`;
 const MAX_RECENT = 10;
 
+function uuid(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
 function empty(gameSlug: string): GameStats {
   return { gameSlug, bestScore: 0, gamesPlayed: 0, lastPlayed: "", recentGames: [] };
 }
@@ -59,7 +69,7 @@ export const scoreService = {
     opts?: { durationSecs?: number; extra?: Record<string, unknown>; username?: string },
   ): Promise<ScoreRecord> {
     const record: ScoreRecord = {
-      id:       crypto.randomUUID(),
+      id:       uuid(),
       gameSlug,
       score,
       playedAt: new Date().toISOString(),

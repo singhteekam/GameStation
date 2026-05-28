@@ -45,21 +45,6 @@ export const games: GameConfig[] = [
     themeColor: "#4A00E0",
   },
   {
-    slug: "wordle",
-    title: "Wordle",
-    description:
-      "Guess the 5-letter word in 6 attempts. Daily word mode + unlimited random play!",
-    category: "classic",
-    emoji: "🔤",
-    difficulty: "medium",
-    isNew: true,
-    controls: {
-      desktop: "Type letters · Enter to submit · Backspace to delete",
-      mobile: "Tap on-screen keyboard",
-    },
-    themeColor: "#FF9933",
-  },
-  {
     slug: "tambola",
     title: "Tambola",
     description:
@@ -163,6 +148,81 @@ export const games: GameConfig[] = [
       mobile: "Tap moles to whack them",
     },
     themeColor: "#8B4513",
+  },
+  {
+    slug: "tic-tac-toe",
+    title: "Tic-Tac-Toe",
+    description:
+      "Classic X vs O — challenge an unbeatable AI on Hard, or go head-to-head with a friend in 2-player mode!",
+    category: "classic",
+    emoji: "❌",
+    difficulty: "easy",
+    isNew: true,
+    controls: {
+      desktop: "Click cells to place your mark",
+      mobile: "Tap cells to place your mark",
+    },
+    themeColor: "#FF9933",
+  },
+  {
+    slug: "pac-man",
+    title: "Pac-Man",
+    description:
+      "Eat all the dots, dodge the ghosts, and chomp power pellets to turn the tables. Three difficulty levels!",
+    category: "classic",
+    emoji: "👻",
+    difficulty: "medium",
+    isNew: true,
+    controls: {
+      desktop: "Arrow keys or WASD to move · P to pause",
+      mobile: "Swipe to change direction",
+    },
+    themeColor: "#FFD700",
+  },
+  {
+    slug: "doodle-jump",
+    title: "Doodle Jump",
+    description:
+      "Jump on platforms, leap over enemies and reach for the stars! How high can you go?",
+    category: "action",
+    emoji: "🦘",
+    difficulty: "easy",
+    isNew: true,
+    controls: {
+      desktop: "← → Arrow keys or A/D to move",
+      mobile: "Tap left/right sides of the screen",
+    },
+    themeColor: "#39FF14",
+  },
+  {
+    slug: "fruit-slicer",
+    title: "Fruit Slicer",
+    description:
+      "Swipe to slice the flying fruits and rack up combos — but don't hit the bombs!",
+    category: "action",
+    emoji: "🍉",
+    difficulty: "easy",
+    isNew: true,
+    controls: {
+      desktop: "Click and drag to slice",
+      mobile: "Swipe to slice",
+    },
+    themeColor: "#FF4081",
+  },
+  {
+    slug: "candy-crush",
+    title: "Candy Crush",
+    description:
+      "Swap and match colourful candies across 30 levels! Crush jelly, break ice, drop cherries and clear chocolate in this full Candy Crush clone.",
+    category: "classic",
+    emoji: "🍬",
+    difficulty: "medium",
+    isNew: true,
+    controls: {
+      desktop: "Click to select · Click adjacent candy to swap",
+      mobile: "Tap to select · Tap or swipe to swap",
+    },
+    themeColor: "#FF3355",
   },
 ];
 

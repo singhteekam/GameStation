@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "@/lib/scoreToken";
+import { getRedis } from "@/lib/redis";
 
-// In-memory fallback for development (Vercel KV in production).
+// In-memory fallback for development (Upstash Redis in production).
 // Keys: gameSlug → sorted array of { username, score, timestamp }
 const localStore = new Map<string, { username: string; score: number; timestamp: number }[]>();
 
@@ -22,7 +23,6 @@ const SCORE_CAPS: Record<string, number> = {
   "bounce-ball":  100_000,
   "snake":        100_000,
   "minesweeper":   10_000,
-  "wordle":           100,
   "tambola":          500,
   "flappy-bird":    9_999,
   "2048":         999_999,
@@ -30,6 +30,11 @@ const SCORE_CAPS: Record<string, number> = {
   "tetris":       999_999,
   "simon-says":     9_999,
   "whack-a-mole":   9_999,
+  "tic-tac-toe":    9_999,
+  "pac-man":      999_999,
+  "doodle-jump":  999_999,
+  "fruit-slicer":   9_999,
+  "candy-crush":  999_999,
 };
 
 function checkRateLimit(ip: string): boolean {
@@ -44,24 +49,6 @@ function checkRateLimit(ip: string): boolean {
   return true;
 }
 
-async function getKV() {
-  // Try to use Vercel KV if env vars are present.
-  // @vercel/kv is only available in Vercel production environments.
-  if (
-    process.env.KV_REST_API_URL &&
-    process.env.KV_REST_API_TOKEN
-  ) {
-    try {
-      // Dynamic import so missing package doesn't break local dev
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const mod = await import("@vercel/kv" as any);
-      return mod.kv ?? null;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -70,11 +57,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Missing game param" }, { status: 400 });
   }
 
-  const kv = await getKV();
+  const redis = getRedis();
 
-  if (kv) {
-    // Vercel KV: sorted set (highest score first)
-    const entries = await kv.zrange(`leaderboard:${game}`, 0, 9, {
+  if (redis) {
+    // Redis sorted set (highest score first)
+    const entries = await redis.zrange(`leaderboard:${game}`, 0, 9, {
       rev: true,
       withScores: true,
     });
@@ -135,9 +122,9 @@ export async function POST(req: NextRequest) {
     }
 
     // Nonce dedup — prevents the same token being replayed twice
-    const kv = await getKV();
-    if (kv) {
-      const stored = await kv.set(`nonce:${claims.nonce}`, 1, { ex: 7200, nx: true });
+    const redis = getRedis();
+    if (redis) {
+      const stored = await redis.set(`nonce:${claims.nonce}`, 1, { ex: 7200, nx: true });
       if (!stored) return NextResponse.json({ error: "Token already used" }, { status: 409 });
     } else {
       pruneNonces();
@@ -157,11 +144,11 @@ export async function POST(req: NextRequest) {
   const safeName  = username.trim().slice(0, 20).replace(/[<>]/g, "");
   const safeScore = Math.max(0, score);
 
-  const kv = await getKV();
+  const redis = getRedis();
 
-  if (kv) {
+  if (redis) {
     const member = JSON.stringify({ username: safeName, timestamp: Date.now() });
-    await kv.zadd(`leaderboard:${game}`, { score: safeScore, member });
+    await redis.zadd(`leaderboard:${game}`, { score: safeScore, member });
     return NextResponse.json({ ok: true });
   }
 

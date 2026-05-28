@@ -36,10 +36,6 @@ const MinesweeperGame = dynamic(
   () => import("@/components/games/minesweeper/MinesweeperGame"),
   { ssr: false, loading: () => <GameLoadingScreen /> }
 );
-const WordleGame = dynamic(
-  () => import("@/components/games/wordle/WordleGame"),
-  { ssr: false, loading: () => <GameLoadingScreen /> }
-);
 const TambolaGame = dynamic(
   () => import("@/components/games/tambola/TambolaGame"),
   { ssr: false, loading: () => <GameLoadingScreen /> }
@@ -68,12 +64,31 @@ const WhackAMoleGame = dynamic(
   () => import("@/components/games/whack-a-mole/WhackAMoleGame"),
   { ssr: false, loading: () => <GameLoadingScreen /> }
 );
+const TicTacToeGame = dynamic(
+  () => import("@/components/games/tic-tac-toe/TicTacToeGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
+const PacManGame = dynamic(
+  () => import("@/components/games/pac-man/PacManGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
+const DoodleJumpGame = dynamic(
+  () => import("@/components/games/doodle-jump/DoodleJumpGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
+const FruitSlicerGame = dynamic(
+  () => import("@/components/games/fruit-slicer/FruitSlicerGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
+const CandyCrushGame = dynamic(
+  () => import("@/components/games/candy-crush/CandyCrushGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
 
 const GAME_COMPONENTS: Record<string, React.ComponentType> = {
   "bounce-ball":  BounceBallGame,
   "snake":        SnakeGame,
   "minesweeper":  MinesweeperGame,
-  "wordle":       WordleGame,
   "tambola":      TambolaGame,
   "flappy-bird":  FlappyBirdGame,
   "2048":         Game2048,
@@ -81,6 +96,11 @@ const GAME_COMPONENTS: Record<string, React.ComponentType> = {
   "tetris":       TetrisGame,
   "simon-says":   SimonSaysGame,
   "whack-a-mole": WhackAMoleGame,
+  "tic-tac-toe":  TicTacToeGame,
+  "pac-man":      PacManGame,
+  "doodle-jump":  DoodleJumpGame,
+  "fruit-slicer":  FruitSlicerGame,
+  "candy-crush":   CandyCrushGame,
 };
 
 interface GameLoaderProps {
