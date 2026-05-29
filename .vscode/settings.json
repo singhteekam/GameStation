@@ -1,0 +1,9 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.exclude": {
+    "public/bounce_tales/data/map/*.tsx": true
+  },
+  "search.exclude": {
+    "public/bounce_tales/**": true
+  }
+}

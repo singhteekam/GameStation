@@ -224,6 +224,36 @@ export const games: GameConfig[] = [
     },
     themeColor: "#FF3355",
   },
+  {
+    slug: "slither",
+    title: "Slither",
+    description:
+      "Eat glowing orbs, grow longer and outlast 13 AI rivals across 5 escalating arenas — from Cosmic Nursery to The Abyss. Collect power-ups, boost to kill and watch stunning 3D snake graphics!",
+    category: "action",
+    emoji: "🐍",
+    difficulty: "medium",
+    isNew: true,
+    controls: {
+      desktop: "Mouse to steer · Space / Hold to boost",
+      mobile: "Drag to steer · Tap BOOST button",
+    },
+    themeColor: "#FF9933",
+  },
+  {
+    slug: "bounce-tales",
+    title: "Bounce Tales",
+    description:
+      "The legendary Nokia classic reborn! Bounce your ball through 20 epic levels across 5 worlds — Green Hills, Crystal Caves, Volcano, Sky Kingdom and Dark Abyss. Collect gems, stomp enemies, use power-ups and reach the glowing portal!",
+    category: "classic",
+    emoji: "🔴",
+    difficulty: "hard",
+    isNew: true,
+    controls: {
+      desktop: "← → / A D to move · Space / ↑ / W to jump · P to pause",
+      mobile: "◀ ▶ buttons to move · ⬆ to jump",
+    },
+    themeColor: "#FF4400",
+  },
 ];
 
 export function getGame(slug: string): GameConfig | undefined {

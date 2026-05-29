@@ -84,6 +84,14 @@ const CandyCrushGame = dynamic(
   () => import("@/components/games/candy-crush/CandyCrushGame"),
   { ssr: false, loading: () => <GameLoadingScreen /> }
 );
+const SlitherGame = dynamic(
+  () => import("@/components/games/slither/SlitherGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
+const BounceTalesGame = dynamic(
+  () => import("@/components/games/bounce-tales/BounceTalesGame"),
+  { ssr: false, loading: () => <GameLoadingScreen /> }
+);
 
 const GAME_COMPONENTS: Record<string, React.ComponentType> = {
   "bounce-ball":  BounceBallGame,
@@ -101,6 +109,8 @@ const GAME_COMPONENTS: Record<string, React.ComponentType> = {
   "doodle-jump":  DoodleJumpGame,
   "fruit-slicer":  FruitSlicerGame,
   "candy-crush":   CandyCrushGame,
+  "slither":        SlitherGame,
+  "bounce-tales":   BounceTalesGame,
 };
 
 interface GameLoaderProps {

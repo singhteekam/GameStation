@@ -34,7 +34,9 @@ const SCORE_CAPS: Record<string, number> = {
   "pac-man":      999_999,
   "doodle-jump":  999_999,
   "fruit-slicer":   9_999,
-  "candy-crush":  999_999,
+  "candy-crush":    999_999,
+  "slither":        999_999,
+  "bounce-tales":   999_999,
 };
 
 function checkRateLimit(ip: string): boolean {
